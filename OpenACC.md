@@ -26,7 +26,6 @@ An example slurm script on Twnia-2 look like:
 Then, submit the job by `sbatch <script>`
    
 ### Example code:
-* Example on Twnia-2
 
     git clone https://github.com/chunyulin/twnia2
     cd twnia2/openacc_example/step1
@@ -35,5 +34,5 @@ Then, submit the job by `sbatch <script>`
     sbatch submit.slurm   ### <-- remember to modify the project ID
                           ### You can goto ./step2 and ./step3 to see the faster code.
 
-* The codes are from [NVidia](https://github.com/NVIDIA-developer-blog/code-samples)
-* See the [Tutorial from NVidia](https://devblogs.nvidia.com/openacc-example-part-1/)
+* The codes are from [NVIDIA developer blog](https://github.com/NVIDIA-developer-blog/code-samples)
+* See the [corresponding tutorial from NVidia](https://devblogs.nvidia.com/openacc-example-part-1/)
