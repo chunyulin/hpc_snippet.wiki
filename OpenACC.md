@@ -6,5 +6,20 @@ OpenACC is supported by PGI compiler. You can simply compile a OpenACC code with
     pgcc -acc <your code.cpp>
 
 
-    
+# Submit an OpenACC code
+
+An example slurm script on Twnia-2 look like:
+
+    #! /bin/bash
+    #SBATCH -A GOV108017  ### <--- change to your account ID
+    #SBATCH -J acc_test
+    #SBATCH -p gtest
+    #SBATCH --nodes=1 --ntasks-per-node=1 --cpus-per-task=4     ### <--- ask for 1-node, each node has 1 MPI task with 4 threads. Note that each GPU allows max 4-core
+    #SBATCH --gres=gpu:1   ### <--  ask 1 GPU
+    #SBATCH --time=0:30:00   ### <--  Max willtime, it cannot be greater than the limit by the queue.
+
+    module load pgi/2020
+
+    srun ./<your code>    ### <-- srun will determine the MPI/core from the config above.
+ 
    
