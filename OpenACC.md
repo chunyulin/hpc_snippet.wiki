@@ -11,7 +11,7 @@ The PGI compiler on Twnia-2 supports OpenACC. You can simply compile a OpenACC c
 An example slurm script on Twnia-2 look like:
 
     #! /bin/bash
-    #SBATCH -A GOV108017          ### <--- change to your account ID
+    #SBATCH -A GOV108017          ### <--- change to your project ID
     #SBATCH -J acc_test
     #SBATCH -p gtest
     #SBATCH --nodes=1             ### <--- ask for 1-node
@@ -25,7 +25,15 @@ An example slurm script on Twnia-2 look like:
  
 Then, submit the job by `sbatch <script>`
    
-### See more example of OpenACC:
-* [Tutorial from NVidia](https://devblogs.nvidia.com/openacc-example-part-1/)
-* [Example code from NVidia](https://github.com/NVIDIA-developer-blog/code-samples)
+### Example code:
+* Example on Twnia-2
 
+    git clone https://github.com/chunyulin/twnia2
+    cd twnia2/openacc_example/step1
+    module load pgi/2020
+    make
+    sbatch submit.slurm   ### <-- remember to modify the project ID
+    ## You can goto ./step2 and ./step3 to see the faster code.
+
+* The codes are from [NVidia](https://github.com/NVIDIA-developer-blog/code-samples)
+* See the [Tutorial from NVidia](https://devblogs.nvidia.com/openacc-example-part-1/)
