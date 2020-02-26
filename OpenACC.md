@@ -25,3 +25,7 @@ An example slurm script on Twnia-2 look like:
  
 Then, submit the job by `sbatch <script>`
    
+### See more example of OpenACC:
+* [Tutorial from NVidia](https://devblogs.nvidia.com/openacc-example-part-1/)
+* [Example code from NVidia](https://github.com/NVIDIA-developer-blog/code-samples)
+
