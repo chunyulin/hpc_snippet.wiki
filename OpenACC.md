@@ -22,4 +22,5 @@ An example slurm script on Twnia-2 look like:
 
     srun ./<your code>    ### <-- srun will determine the MPI/core from the config above.
  
+Then, submit the job by `sbatch <script>`
    
