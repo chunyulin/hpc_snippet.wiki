@@ -33,7 +33,7 @@ Then, submit the job by `sbatch <script>`
     module load pgi/2020
     make
     sbatch submit.slurm   ### <-- remember to modify the project ID
-    ## You can goto ./step2 and ./step3 to see the faster code.
+                          ### You can goto ./step2 and ./step3 to see the faster code.
 
 * The codes are from [NVidia](https://github.com/NVIDIA-developer-blog/code-samples)
 * See the [Tutorial from NVidia](https://devblogs.nvidia.com/openacc-example-part-1/)
