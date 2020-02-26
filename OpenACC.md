@@ -25,7 +25,7 @@ An example slurm script on Twnia-2 look like:
  
 Then, submit the job by `sbatch <script>`
    
-### Example code:
+# Example code:
 
     git clone https://github.com/chunyulin/twnia2
     cd twnia2/openacc_example/step1
