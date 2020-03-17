@@ -1,15 +1,15 @@
-= Intro =
+#  Intro
 * DFT(Hohenberg-Kohn them): ground state structure and unique E0 in terms of n(r), instead of n(r1,r2,...rn)
 
-= VASP =
+# VASP
 * INCAR, POSCAR, POTCAR, KPOINTS
 * 
 
-= Calculations =
+# Calculations
 * Binding energy
 * Struc opt
-* Static self-consistence
+* self-consistent field method (SCF)
 * Final DoS/band electronic properties
 
-= Misc =
-* 
+# Misc
+ 
