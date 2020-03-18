@@ -5,6 +5,7 @@ The PGI compiler on Twnia-2 supports OpenACC. You can simply compile a OpenACC c
     module load pgi/2020
     pgcc -acc <your code.cpp>
 
+Use `pgaccelinfo` to show the GPU information.
 
 # Submit an OpenACC code
 
@@ -25,7 +26,7 @@ An example slurm script on Twnia-2 look like:
  
 Then, submit the job by `sbatch <script>`
    
-# Example code:
+# Example code: See https://github.com/chunyulin/twnia2
 
     git clone https://github.com/chunyulin/twnia2
     cd twnia2/openacc_example/step1
@@ -34,5 +35,6 @@ Then, submit the job by `sbatch <script>`
     sbatch submit.slurm   ### <-- remember to modify the project ID
                           ### You can goto ./step2 and ./step3 to see the faster code.
 
-* The codes are from [NVIDIA developer blog](https://github.com/NVIDIA-developer-blog/code-samples)
+### Ref:
 * See the [corresponding tutorial from NVidia](https://devblogs.nvidia.com/openacc-example-part-1/)
+* Codes from [NVIDIA developer blog](https://github.com/NVIDIA-developer-blog/code-samples)
