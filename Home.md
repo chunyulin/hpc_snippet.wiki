@@ -4,5 +4,5 @@
 
 ### Topics
 * [OpenACC](https://github.com/chunyulin/twnia2/wiki/OpenACC)
-
+* [VASP](https://github.com/chunyulin/twnia2/wiki/VASP)
 * [Previous note about Twnia-2, to be migrated here](http://www.grid.nchc.org.tw/wiki/index.php/Taiwania-2)
