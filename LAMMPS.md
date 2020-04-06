@@ -40,7 +40,7 @@ This instruction tell you how to compile LAMMPS with KOKKOS that supports modern
     SRC=/work/p00lcy01/lammps
 
     cmake -D LAMMPS_MACHINE=kokkos -D CMAKE_INSTALL_PREFIX=/home/p00lcy01/LAMMPS.gcc7.stable  \
-      -D BUILD_SHARED_LIBS=yes  \
+      -D BUILD_SHARED_LIBS=yes -D PKG_OPT=yes \
       -D PKG_USER-REAXC=yes -D PKG_VORONOI=yes  -D DOWNLOAD_VORO=yes \
       -D PKG_ASPHERE=yes    -D PKG_MANYBODY=yes -D PKG_USER-COLVARS=yes -D PKG_COMPRESS=yes\
       -D PKG_MOLECULE=yes   -D PKG_KSPACE=yes   -D PKG_RIGID=yes        -D PKG_REPLICA=yes  \
@@ -54,8 +54,11 @@ This instruction tell you how to compile LAMMPS with KOKKOS that supports modern
 
 
 # Case study:
-## reax/c + kokkos with 12k atoms: speedup ~6x from 32-core to 1 V100 GPU, ~2x from opt to 1 V100 GPU
+## reax/c + kokkos with 12k atoms:
 
+Speedup ~6x from 32-core to 1 V100 GPU, ~2x from opt to 1 V100 GPU
+
+    [p00lcy01@ln01-twnia2 pan]$ grep "Performance:" */out_*
     kk_g1/out_Si100_800K.reaxc:Performance: 0.252 ns/day, 95.106 hours/ns, 14.604 timesteps/s
     kk_g2/out_Si100_800K.reaxc:Performance: 0.280 ns/day, 85.835 hours/ns, 16.181 timesteps/s
     kk_g4/out_Si100_800K.reaxc:Performance: 0.296 ns/day, 81.010 hours/ns, 17.145 timesteps/s
