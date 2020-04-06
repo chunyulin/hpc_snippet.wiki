@@ -13,9 +13,11 @@ The [stable branch of LAMMPS](https://github.com/lammps/lammps/tree/stable) has 
     module use /home/p00lcy01/modulefiles
     module load gcc7/openmpi/3.1.6
 
-    LAMMPS_ROOT=/home/p00lcy01/LAMMPS.Mar2020.gcc7
-    export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
+    LAMMPS_ROOT=/home/p00lcy01/LAMMPS/3Mar2020/gcc7
     export LD_LIBRARY_PATH=${LAMMPS_ROOT}/lib:${LD_LIBRARY_PATH}
+    export OMP_PROC_BIND=spread
+    export OMP_PLACES=threads
+    export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
 
     SRUN="srun --cpu-bind=v,cores --accel-bind=v,g -m block:block"
 
@@ -39,8 +41,8 @@ This instruction tell you how to compile LAMMPS with KOKKOS that supports modern
 
     SRC=/work/p00lcy01/lammps
 
-    cmake -D LAMMPS_MACHINE=kokkos -D CMAKE_INSTALL_PREFIX=/home/p00lcy01/LAMMPS.gcc7.stable  \
-      -D BUILD_SHARED_LIBS=yes -D PKG_OPT=yes \
+    cmake -D LAMMPS_MACHINE=kokkos -D CMAKE_INSTALL_PREFIX=/home/p00lcy01/LAMMPS/3Mar2020/gcc7  \
+      -D BUILD_SHARED_LIBS=yes -D PKG_OPT=yes   -D PKG_USER-OMP=yes \
       -D PKG_USER-REAXC=yes -D PKG_VORONOI=yes  -D DOWNLOAD_VORO=yes \
       -D PKG_ASPHERE=yes    -D PKG_MANYBODY=yes -D PKG_USER-COLVARS=yes -D PKG_COMPRESS=yes\
       -D PKG_MOLECULE=yes   -D PKG_KSPACE=yes   -D PKG_RIGID=yes        -D PKG_REPLICA=yes  \
