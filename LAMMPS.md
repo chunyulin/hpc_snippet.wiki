@@ -1,5 +1,8 @@
 # Run LAMMPS on Twnia-2
-## SLURM script
+
+The [stable branch of LAMMPS](https://github.com/lammps/lammps/tree/stable) has been compiled via gcc7/KOKKOS for test. See the example below.
+
+## SLURM script (for 1 GPU)
     
     #!/bin/bash
     #SBATCH --nodes=1 --ntasks-per-node=1 --cpus-per-task=4
@@ -41,7 +44,6 @@ This instruction tell you how to compile LAMMPS with KOKKOS that supports modern
       ../cmake
    
     make; make install
-
 
 
 # Case study:
