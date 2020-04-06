@@ -1,6 +1,22 @@
 # Run LAMMPS on Twnia-2
-* A KOKKOS version compiled via gcc7 
+## SLURM script
+    
+    #!/bin/bash
+    #SBATCH --nodes=1 --ntasks-per-node=1 --cpus-per-task=4
+    #SBATCH --gres=gpu:1
 
+    module purge
+    module load ffmpeg nvidia/cuda/10.0 compiler/gnu/7.3.0
+    module use /home/p00lcy01/modulefiles
+    module load gcc7/openmpi/3.1.6
+
+    export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
+    export LD_LIBRARY_PATH=/home/p00lcy01/LAMMPS.gcc7.stable/lib:${LD_LIBRARY_PATH}
+
+    SRUN="srun --cpu-bind=v,cores --accel-bind=v,g -m block:block "
+    LAMMPS="/home/p00lcy01/LAMMPS.gcc7.stable/bin/lmp_kokkos -nc -k on g 1 -sf kk -pk kokkos newton on"
+
+    ${SRUN} ${LAMMPS} -in in_Si100_800K.reaxc
 
 
 # Build on Twnia-2 with KOKKOS/GPU
@@ -29,7 +45,12 @@ This instruction tell you how to compile LAMMPS with KOKKOS that supports modern
 
 
 # Case study:
-## reax/c
+## reax/c + kokkos with 12k atoms: ~6x speedup from 32-core to 1 V100
+    kk_g1_/out_Si100_800K.reaxc:Performance: 0.250 ns/day, 96.026 hours/ns, 14.464 timesteps/s
+    kk_g2/out_Si100_800K.reaxc:Performance: 0.276 ns/day, 86.937 hours/ns, 15.976 timesteps/s
+    kk_p04c08/out_Si100_800K.reaxc:Performance: 0.040 ns/day, 593.770 hours/ns, 2.339 timesteps/s
+    
+
 * Ref: [Parallel reactive MD](https://docs.lib.purdue.edu/cgi/viewcontent.cgi?article=1017&context=prism)
 * See the [talks about LAMMPS KOKKOS Package](https://lammps.sandia.gov/workshops/Aug19/talk_moore.pdf)
 
