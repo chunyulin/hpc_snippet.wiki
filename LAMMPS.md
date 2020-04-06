@@ -1,6 +1,6 @@
 # Run LAMMPS on Twnia-2
 
-The [stable branch of LAMMPS](https://github.com/lammps/lammps/tree/stable) has been compiled via gcc7/KOKKOS for test. See the example below.
+The [stable branch of LAMMPS](https://github.com/lammps/lammps/tree/stable) has been compiled with gcc7. See the example below.
 
 ## SLURM script (for 1 GPU)
     
@@ -13,14 +13,21 @@ The [stable branch of LAMMPS](https://github.com/lammps/lammps/tree/stable) has 
     module use /home/p00lcy01/modulefiles
     module load gcc7/openmpi/3.1.6
 
+    LAMMPS_ROOT=/home/p00lcy01/LAMMPS.Mar2020.gcc7
     export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
-    export LD_LIBRARY_PATH=/home/p00lcy01/LAMMPS.gcc7.stable/lib:${LD_LIBRARY_PATH}
+    export LD_LIBRARY_PATH=${LAMMPS_ROOT}/lib:${LD_LIBRARY_PATH}
 
-    SRUN="srun --cpu-bind=v,cores --accel-bind=v,g -m block:block "
-    LAMMPS="/home/p00lcy01/LAMMPS.gcc7.stable/bin/lmp_kokkos -nc -k on g 1 -sf kk -pk kokkos newton on"
+    SRUN="srun --cpu-bind=v,cores --accel-bind=v,g -m block:block"
 
-    ${SRUN} ${LAMMPS} -in in_Si100_800K.reaxc
+    ### Run with GPU/KOKKOS
+    ${SRUN} ${LAMMPS_ROOT}/bin/lmp_kokkos -k on g 1 -sf kk -pk kokkos newton on -in in.lj
+    
+    ### Run with OPT
+    #${SRUN} ${LAMMPS_ROOT}/bin/lmp_kokkos -sf opt -in in.lj
 
+    ### Run with OMP (reax/c/omp not support per-atom stress)
+    #${SRUN} ${LAMMPS_ROOT}/bin/lmp_kokkos -sf omp -pk omp ${OMP_NUM_THREADS} -in in.lj
+    
 
 # Build on Twnia-2 with KOKKOS/GPU
 This instruction tell you how to compile LAMMPS with KOKKOS that supports modern parallel framework like OpenMP, MPI, and CUDA.
