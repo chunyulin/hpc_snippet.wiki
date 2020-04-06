@@ -55,6 +55,16 @@ This instruction tell you how to compile LAMMPS with KOKKOS that supports modern
 
 # Case study:
 ## reax/c + kokkos with 12k atoms: ~6x speedup from 32-core to 1 V100
+
+    kk_g1/out_Si100_800K.reaxc:Performance: 0.252 ns/day, 95.106 hours/ns, 14.604 timesteps/s
+    kk_g2/out_Si100_800K.reaxc:Performance: 0.280 ns/day, 85.835 hours/ns, 16.181 timesteps/s
+    kk_g4/out_Si100_800K.reaxc:Performance: 0.296 ns/day, 81.010 hours/ns, 17.145 timesteps/s
+    kk_opt/out_Si100_800K.reaxc:Performance: 0.140 ns/day, 170.864 hours/ns, 8.129 timesteps/s
+    opt/out_Si100_800K.reaxc:Performance: 0.156 ns/day, 153.622 hours/ns, 9.041 timesteps/s
+    kk_p04c08/out_Si100_800K.reaxc:Performance: 0.040 ns/day, 593.770 hours/ns, 2.339 timesteps/s
+    kk_p08c04/out_Si100_800K.reaxc:Performance: 0.038 ns/day, 638.061 hours/ns, 2.177 timesteps/s
+    kk_p32c01/out_Si100_800K.reaxc:Performance: 0.040 ns/day, 597.267 hours/ns, 2.325 timesteps/s
+
     kk_g1_/out_Si100_800K.reaxc:Performance: 0.250 ns/day, 96.026 hours/ns, 14.464 timesteps/s
     kk_g2/out_Si100_800K.reaxc:Performance: 0.276 ns/day, 86.937 hours/ns, 15.976 timesteps/s
     kk_p04c08/out_Si100_800K.reaxc:Performance: 0.040 ns/day, 593.770 hours/ns, 2.339 timesteps/s
