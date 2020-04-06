@@ -1,6 +1,6 @@
-# Run LAMMPS on Twnia-2
+# LAMMPS on Twnia-2
 
-The [stable branch of LAMMPS](https://github.com/lammps/lammps/tree/stable) has been compiled with gcc7. See the example below.
+The [stable branch of LAMMPS](https://github.com/lammps/lammps/tree/stable) has been compiled with gcc7 and my own OpenMPI 3.1.6. See below.
 
 ## SLURM script (for 1 GPU)
     
