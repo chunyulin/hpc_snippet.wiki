@@ -31,7 +31,7 @@ The [stable branch of LAMMPS](https://github.com/lammps/lammps/tree/stable) has 
     #${SRUN} ${LAMMPS_ROOT}/bin/lmp_kokkos -sf omp -pk omp ${OMP_NUM_THREADS} -in in.lj
     
 
-# Build on Twnia-2 with KOKKOS/GPU
+# Build for LAMMPS/KOKKOS
 This instruction tell you how to compile LAMMPS with KOKKOS that supports modern parallel framework like OpenMP, MPI, and CUDA.
 
     module purge
