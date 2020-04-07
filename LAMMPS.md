@@ -2,11 +2,11 @@
 
 The [stable branch of LAMMPS](https://github.com/lammps/lammps/tree/stable) has been compiled with gcc7 and my own OpenMPI 3.1.6. See below.
 
-## SLURM script (for 1 GPU)
+## SLURM script
     
     #!/bin/bash
     #SBATCH --nodes=1 --ntasks-per-node=1 --cpus-per-task=4
-    #SBATCH --gres=gpu:1
+    #SBATCH --gres=gpu:1           ### usually equal to the # MPI ranks
 
     module purge
     module load ffmpeg nvidia/cuda/10.0 compiler/gnu/7.3.0
