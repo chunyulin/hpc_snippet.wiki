@@ -74,6 +74,7 @@ Speedup ~6x from 32-core to 1 V100 GPU, ~2x from opt to 1 V100 GPU
     kk_p32c01/out_Si100_800K.reaxc:Performance: 0.040 ns/day, 597.267 hours/ns, 2.325 timesteps/s
 ```
 
+* [Bench paper](https://www.researchgate.net/publication/333704525_Roofline-based_Performance_Efficiency_of_HPC_Benchmarks_and_Applications_on_Current_Generation_of_Processor_Architectures)
 * Ref: [Parallel reactive MD](https://docs.lib.purdue.edu/cgi/viewcontent.cgi?article=1017&context=prism)
 * See the [talks about LAMMPS KOKKOS Package](https://lammps.sandia.gov/workshops/Aug19/talk_moore.pdf)
 
