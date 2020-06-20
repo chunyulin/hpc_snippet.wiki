@@ -1,6 +1,6 @@
 
 # Note:
-* Multiple MPI-rank per GPU is supported on TWCC. However, users cannot use MPS mode and change "nvidia-smi -i $GPU -c EXCLUSIVE_PROCESS" for better performance. Can sysadmin add that before the job start?
+* For MPI-rank per GPU, MPS mode and "nvidia-smi -i $GPU -c EXCLUSIVE_PROCESS" can force "process aggregation" for better performance. Bur users cannot do that w/o permission. Can sysadmin add that config before the job start?
 * VASP6 cannot be compiled with CUDA 10 + Intel/2020, use instead intel/2018
 ```
 In file included from /opt/ohpc/pub/nvidia/cuda/cuda-10.1/include/cuda_runtime.h(83),
