@@ -1,3 +1,6 @@
+# Compilation
+We use toolchain `module load intel/2018 nvidia/cuda/10.1`
+
 
 # Note:
 * For MPI-rank per GPU, MPS mode and "nvidia-smi -i $GPU -c EXCLUSIVE_PROCESS" can force "process aggregation" for better performance (~%25 for 8 GPU). Bur users cannot do that w/o permission. Can sysadmin add that config before the job start?
