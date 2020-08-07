@@ -1,25 +1,22 @@
-# Compile UCX-1.9.x with default gcc-4
+# Submission script
 ```
-module load nvidia/cuda/10.1
+#SBATCH --nodes=1 --ntasks-per-node=8 --cpus-per-task=1
+#SBATCH --gres=gpu:8
 
-PKG_ROOT=/opt/ohpc/pkg/qchem
+module purge
+module load pgi/2020 nvidia/cuda/10.1
 
-CFLAGS="-Wno-error=nested-externs -Wno-error=shadow -Wno-error=maybe-uninitialized" \
-./contrib/configure-release --prefix=${PKG_ROOT}/ucx-1.9.x  \
-  --disable-doxygen-doc --disable-doxygen-dot --disable-doxygen-man --disable-doxygen-html --disable-doxygen-pdf \
-  --enable-compiler-opt=1 \
-  --enable-mt --enable-cma --with-verbs=/lib64 \
-  --with-cuda=${CUDA_HOME} --with-gdrcopy --with-rdmacm  \
-  --with-rc --with-ud --with-dc --with-mlx5-dv --with-ib-hw-tm --with-dm --with-cm \
-  --with-knem=/opt/knem-1.1.3.90mlnx1 --with-sse42 --with-avx
-```
+export SLURM_MPI_TYPE=pmix_v2
+export OMPI_MCA_mtl=mxm
+export OMPI_MCA_mtl_mxm_np=0
+export OMPI_MCA_pml=ucx
+export UCX_RNDV_THRESH=1024
+export UCX_MEMTYPE_CACHE=n
+export OMPI_MCA_btl="^tcp"           ## VASP need this ?
+export OMPI_MCA_coll_hcoll_enable=0  ## "BCOL-BASESMUMA Failed to create rcache for KNEM device" if enabled!!
+export OMPI_MCA_coll_hcoll_np=0
 
-# Compile NCCL-2.7.8 with default gcc-4
-```
-module load nvidia/cuda/10.1
-
-PKG_ROOT=/opt/ohpc/pkg/qchem
-make -j16 NVCC_GENCODE="-gencode=arch=compute_70,code=sm_70" BUILDDIR=${PKG_ROOT}/nccl-2.7.8
+srun --cpu_bind=v,cores ./vasp_std
 ```
 
 # Compile OpenMPI-4.0.4 with PGI/2020
@@ -107,3 +104,28 @@ CXX_PARS   = pgc++ --no_warnings
 SRCDIR     = ../../src
 BINDIR     = ../../bin
 ```
+
+# Compile UCX-1.9.x with default gcc-4
+```
+module load nvidia/cuda/10.1
+
+PKG_ROOT=/opt/ohpc/pkg/qchem
+
+CFLAGS="-Wno-error=nested-externs -Wno-error=shadow -Wno-error=maybe-uninitialized" \
+./contrib/configure-release --prefix=${PKG_ROOT}/ucx-1.9.x  \
+  --disable-doxygen-doc --disable-doxygen-dot --disable-doxygen-man --disable-doxygen-html --disable-doxygen-pdf \
+  --enable-compiler-opt=1 \
+  --enable-mt --enable-cma --with-verbs=/lib64 \
+  --with-cuda=${CUDA_HOME} --with-gdrcopy --with-rdmacm  \
+  --with-rc --with-ud --with-dc --with-mlx5-dv --with-ib-hw-tm --with-dm --with-cm \
+  --with-knem=/opt/knem-1.1.3.90mlnx1 --with-sse42 --with-avx
+```
+
+# Compile NCCL-2.7.8 with default gcc-4
+```
+module load nvidia/cuda/10.1
+
+PKG_ROOT=/opt/ohpc/pkg/qchem
+make -j16 NVCC_GENCODE="-gencode=arch=compute_70,code=sm_70" BUILDDIR=${PKG_ROOT}/nccl-2.7.8
+```
+
