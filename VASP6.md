@@ -1,13 +1,45 @@
-# Compilation
-We use toolchain `module load intel/2018 nvidia/cuda/10.1`
-
-
-# Note:
-* For MPI-rank per GPU, MPS mode and "nvidia-smi -i $GPU -c EXCLUSIVE_PROCESS" can force "process aggregation" for better performance (~%25 for 8 GPU). Bur users cannot do that w/o permission. Can sysadmin add that config before the job start?
-* VASP6 cannot be compiled with CUDA 10 + Intel/2020, use instead intel/2018
+# Compile UCX-1.9.x with default gcc-4
 ```
-In file included from /opt/ohpc/pub/nvidia/cuda/cuda-10.1/include/cuda_runtime.h(83),
-                 from potlok.cu(0):
-/opt/ohpc/pub/nvidia/cuda/cuda-10.1/include/crt/host_config.h(89): error: #error directive: -- unsupported ICC configuration! Only ICC 15.0, ICC 16.0, ICC 17.0, ICC 18.0 and ICC 19.0 on Linux x86_64 are supported!
-  #error -- unsupported ICC configuration! Only ICC 15.0, ICC 16.0, ICC 17.0, ICC 18.0 and ICC 19.0 on Linux x86_64 are supported!
+module load nvidia/cuda/10.1
+
+PKG_ROOT=/opt/ohpc/pkg/qchem
+
+CFLAGS="-Wno-error=nested-externs -Wno-error=shadow -Wno-error=maybe-uninitialized" \
+./contrib/configure-release --prefix=${PKG_ROOT}/ucx-1.9.x  \
+  --disable-doxygen-doc --disable-doxygen-dot --disable-doxygen-man --disable-doxygen-html --disable-doxygen-pdf \
+  --enable-compiler-opt=1 \
+  --enable-mt --enable-cma --with-verbs=/lib64 \
+  --with-cuda=${CUDA_HOME} --with-gdrcopy --with-rdmacm  \
+  --with-rc --with-ud --with-dc --with-mlx5-dv --with-ib-hw-tm --with-dm --with-cm \
+  --with-knem=/opt/knem-1.1.3.90mlnx1 --with-sse42 --with-avx
 ```
+
+# Compile NCCL-2.7.8 with default gcc-4
+```
+module load nvidia/cuda/10.1
+
+PKG_ROOT=/opt/ohpc/pkg/qchem
+make -j16 NVCC_GENCODE="-gencode=arch=compute_70,code=sm_70" BUILDDIR=${PKG_ROOT}/nccl-2.7.8
+```
+
+# Compile OpenMPI-4.0.4 with PGI/2020
+```
+module load pgi/2020
+module load nvidia/cuda/10.1
+
+PKG_ROOT=/opt/ohpc/pkg/qchem
+
+CPP=cpp CC=pgcc CXX=pgc++ CXXFLAGS=-O2 FC=pgfortran FCFLAGS=-O2         \
+./configure --prefix=${PKG_ROOT}/pgi/openmpi-4.0.4-ucx19                \
+            --with-ucx=${PKG_ROOT}/ucx-1.9.x  --with-cuda=${CUDA_HOME}  \
+            --build=x86_64-redhat-linux       --enable-mpi-fortran      \
+            --enable-mpirun-prefix-by-default                           \
+            --enable-openib-rdmacm-ibaddr                               \
+            --with-verbs=/usr --with-slurm=/usr  --with-zlib=/usr       \
+            --with-hwloc=/usr --enable-hwloc-pci --with-libevent=/usr   \
+            --with-pmix=/opt/ohpc/admin/pmix                            \
+            --with-platform=contrib/platform/mellanox/optimized         \
+            --with-knem=/opt/knem-1.1.3.90mlnx1                         \
+            --with-mxm=/opt/mellanox/mxm --with-hcoll=/opt/mellanox/hcoll
+```
+
