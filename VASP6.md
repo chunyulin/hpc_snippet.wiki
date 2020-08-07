@@ -15,6 +15,7 @@ export UCX_MEMTYPE_CACHE=n
 export OMPI_MCA_btl="^tcp"           ## VASP fail w/o this!
 export OMPI_MCA_coll_hcoll_enable=0  ## VASP segfault if enabled.
 export OMPI_MCA_coll_hcoll_np=0
+## Slurm will set OMP_NUM_THREADS to --cpus-per-task
 
 srun --cpu_bind=v,cores ./vasp_std
 ```
