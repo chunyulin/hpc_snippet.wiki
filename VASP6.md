@@ -43,3 +43,67 @@ CPP=cpp CC=pgcc CXX=pgc++ CXXFLAGS=-O2 FC=pgfortran FCFLAGS=-O2         \
             --with-mxm=/opt/mellanox/mxm --with-hcoll=/opt/mellanox/hcoll
 ```
 
+# VASP makefile
+```
+# Precompiler options
+CPP_OPTIONS= -DHOST=\"TWCC-PGI-ACC\" \
+             -DMPI -DMPI_BLOCK=8000 -DMPI_INPLACE -Duse_collective \
+             -Davoidalloc -Dqd_emulate  -Duse_bse_te -Dtbdyn \
+             -Dvasp6      -Dfock_dblbuf -D_OPENACC           \
+             -DUSENCCL    -Dqd_emulate
+
+CPP        = $(PGIFC) -Mpreprocess -Mfree -Mextend -E $(CPP_OPTIONS) $*$(FUFFIX)  > $*$(SUFFIX)
+
+PGIFC      := pgfortran
+FC         = mpif90 -acc -ta=tesla:cc70,cuda10.1
+FCL        = mpif90 -acc -ta=tesla:cc70,cuda10.1 -pgc++libs
+
+FREE       = -Mfree
+FFLAGS     = -Mnoupcase -Mbackslash -Mlarge_arrays
+OFLAG      = -fast
+DEBUG      = -Mfree -O0 -traceback
+
+#==== NCCL ====
+NCCLLIB = /opt/ohpc/pkg/qchem/nccl-2.7.8/lib
+LLIBS       += -L$(NCCLLIB) -lnccl -Wl,-rpath,$(NCCLLIB)
+
+#==== FFT / LAPACK ====
+FFTW       ?= /opt/ohpc/pkg/qchem/pgi/fftw-3.3.8
+LLIBS      += -L$(FFTW)/lib -lfftw3 -lfftw3_threads -Wl,-rpath,$(FFTW)/lib
+INCS       += -I$(FFTW)/include
+CUDA       = -Mcudalib=cublas -Mcudalib=cufft -Mcudalib=cusolver -Mcuda
+LLIBS      += -llapack -lblas $(CUDA)
+
+#==== QD ====
+QD          ?= /opt/ohpc/pkg/qchem/pgi/qd-2.3.22
+LLIBS       += -L$(QD)/lib -lqdmod -lqd -Wl,-rpath,$(QD)/lib
+INCS        += -I$(QD)/include/qd
+
+#=======================
+OBJECTS    = fftmpiw.o fftmpi_map.o fftw3d.o fft3dlib.o
+
+# Redefine the standard list of O1 and O2 objects
+SOURCE_O1  := pade_fit.o
+SOURCE_O2  := pead.o
+
+# Workaround a bug in PGI compiler up to and including version 18.10
+#OFLAG_IN   = -fast -ta=tesla:nollvm
+#SOURCE_IN  := xcspin.o
+
+# For what used to be vasp.5.lib
+CPP_LIB    = $(CPP)
+FC_LIB     = $(PGIFC)
+CC_LIB     = pgcc
+CFLAGS_LIB = -O
+FFLAGS_LIB = -O1 -Mfixed
+FREE_LIB   = $(FREE)
+
+OBJECTS_LIB= linpack_double.o getshmem.o
+
+# For the parser library
+CXX_PARS   = pgc++ --no_warnings
+
+# Normally no need to change this
+SRCDIR     = ../../src
+BINDIR     = ../../bin
+```
