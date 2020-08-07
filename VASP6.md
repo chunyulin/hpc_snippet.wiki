@@ -1,6 +1,6 @@
 # Submission script
 ```
-#SBATCH --nodes=1 --ntasks-per-node=8 --cpus-per-task=1
+#SBATCH --nodes=1 --ntasks-per-node=8 --cpus-per-task=1   # for 8 GPU
 #SBATCH --gres=gpu:8
 
 module purge
