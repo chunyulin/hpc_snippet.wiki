@@ -12,8 +12,8 @@ export OMPI_MCA_mtl_mxm_np=0
 export OMPI_MCA_pml=ucx
 export UCX_RNDV_THRESH=1024
 export UCX_MEMTYPE_CACHE=n
-export OMPI_MCA_btl="^tcp"           ## VASP need this ?
-export OMPI_MCA_coll_hcoll_enable=0  ## "BCOL-BASESMUMA Failed to create rcache for KNEM device" if enabled!!
+export OMPI_MCA_btl="^tcp"           ## VASP fail w/o this!
+export OMPI_MCA_coll_hcoll_enable=0  ## VASP segfault if enabled.
 export OMPI_MCA_coll_hcoll_np=0
 
 srun --cpu_bind=v,cores ./vasp_std
