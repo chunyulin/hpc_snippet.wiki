@@ -130,3 +130,11 @@ PKG_ROOT=/opt/ohpc/pkg/qchem
 make -j16 NVCC_GENCODE="-gencode=arch=compute_70,code=sm_70" BUILDDIR=${PKG_ROOT}/nccl-2.7.8
 ```
 
+# Compile QD-2.3.22
+```
+module load pgi/2020
+
+PKG_ROOT=/opt/ohpc/pkg/qchem
+CC=pgcc CXX=pgc++ FC=pgf90 \
+./configure --enable-shared --enable-ieee-add --prefix=${PKG_ROOT}/pgi/qd-2.3.22
+```
