@@ -17,7 +17,8 @@ module purge
 PKG_ROOT=/home/qusim/gcc8
 ../configure --prefix=${PKG_ROOT}/openmpi-4.1.6 --enable-mpirun-prefix-by-default \
              --with-slurm=/usr --with-ucx=${PKG_ROOT}/ucx-1.15 \
-             --with-hcoll=/opt/mellanox/hcoll --with-platform=../contrib/platform/mellanox/optimized --without-xpmem
+             --with-knem=/opt/knem-1.1.4.90mlnx2 --with-hcoll=/opt/mellanox/hcoll \
+             --with-platform=../contrib/platform/mellanox/optimized --without-xpmem
 #make/install
 ```
 ## Install OpenBLAS 0.3.26
@@ -26,4 +27,9 @@ make -j10
 make install PREFIX=/home/qusim/gcc8/OpenBLAS-0.3.26
 ```
 
-# Prepare ExaTN
+# Prepare quantum simulator environments
+
+## XACC
+## TNQVM
+## ExaTN
+
