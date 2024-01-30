@@ -1,4 +1,9 @@
 # Prepare basic and MPI env with default GCC 8.5
+- For a quick start, use follow to access thru module
+```
+module use /home/qusim/modulefiles   # can be put in your ~/.bashrc
+module av
+```
 
 ## Install UCX 1.15
 ```
@@ -26,17 +31,24 @@ PKG_ROOT=/home/qusim/gcc8
 make -j10
 make install PREFIX=/home/qusim/gcc8/OpenBLAS-0.3.26
 ```
-
+## Install Python
+```
+module purge
+PREFIX=/home/qusim/gcc8/Python-3.12.1
+../configure --enable-shared --prefix=${PREFIX} LDFLAGS=-Wl,-rpath=${PREFIX}/lib \
+             --enable-optimizations
+```
 # Prepare quantum simulator environments
 
 ## XACC
-First, I installed curl-8.5 because the system has no `libcurl-devel` package.
+- First, I installed curl-8.5 because the system has no `libcurl-devel` package.
 ```
 module purge
 PKG_ROOT=/home/qusim/gcc8
 ../configure --with-openssl --prefix=${PKG_ROOT}/curl-8.5
 ```
-Then, install XACC.
+- Then, install XACC of [the latest commit](https://github.com/eclipse/xacc/commit/d1edaa7ae53edc7e335f46d33160f93d6020aaa3).
+- XACC did not use MPI directly. The parallelism is thru its ExaTN backends.   
 ```
 module purge
 module load python openblas
@@ -49,7 +61,7 @@ cmake .. -Wno-dev -DCMAKE_INSTALL_PREFIX=${PKG_ROOT}/xacc -DXACC_BUILD_EXAMPLES=
          -DPython_EXECUTABLE=`which python3` -DPython_LIBRARIES=${PYTHONROOT}/lib -DPython_INCLUDE_DIR=${PYTHONROOT}/include/python3.12 \
          -DBLAS_LIBRARIES=${OPENBLASLIB}     -DLAPACK_LIBRARIES=${OPENBLASLIB}
 ```
-## ExaTN
+## [ExaTN](https://github.com/ORNL-QCI/exatn) (devel commit)
 ```
 module purge
 #openmpi
@@ -62,7 +74,7 @@ cmake .. -Wno-dev -DCMAKE_INSTALL_PREFIX=${EXATN_ROOT} \
   -DENABLE_CUDA=False 
   #-DPython_FIND_VIRTUALENV=ONLY
 ```
-## TNQVM
+## [TNQVM](https://github.com/ORNL-QCI/tnqvm)
 ```
 module purge
 XACC_ROOT=/home/qusim/gcc8/xacc
