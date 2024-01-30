@@ -30,11 +30,11 @@ make install PREFIX=/home/qusim/gcc8/OpenBLAS-0.3.26
 # Prepare quantum simulator environments
 
 ## XACC
-First, I installed curl-8.5 w/o SSL because there is no `curl/system.h` on the system. If we need to contact other quantum devices on the cloud, we may need SSL back.
+First, I installed curl-8.5 because the system has no `libcurl-devel` package.
 ```
 module purge
 PKG_ROOT=/home/qusim/gcc8
-../configure --without-ssl --prefix=${PKG_ROOT}/curl-8.5
+../configure --with-openssl --prefix=${PKG_ROOT}/curl-8.5
 ```
 Then, install XACC.
 ```
