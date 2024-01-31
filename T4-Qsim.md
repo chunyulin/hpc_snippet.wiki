@@ -32,6 +32,7 @@ make -j10
 make install PREFIX=/home/qusim/gcc8/OpenBLAS-0.3.26
 ```
 ## Install Python
+- Use py3.10 as cython seems not support py3.11.
 ```
 module purge
 PREFIX=/home/qusim/gcc8/Python-3.12.1
@@ -68,7 +69,7 @@ module load python sys/openmpi
 
 PKG_ROOT=/home/qusim/gcc8
 EXATN_ROOT=${PKG_ROOT}/exatn
-PYTHONROOT=${PKG_ROOT}/Python-3.12.1
+PYTHONROOT=${PKG_ROOT}/Python-3.10.13
 cmake .. -Wno-dev -DCMAKE_INSTALL_PREFIX=${EXATN_ROOT} \
   -DCMAKE_BUILD_TYPE=Release -DEXATN_BUILD_TESTS=TRUE \
   -DBLAS_LIB=OPENBLAS -DBLAS_PATH=${PKG_ROOT}/OpenBLAS-0.3.26/lib \
