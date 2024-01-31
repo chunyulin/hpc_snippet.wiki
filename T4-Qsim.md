@@ -33,7 +33,7 @@ make install PREFIX=/home/qusim/gcc8/OpenBLAS-0.3.26
 ```
 ## Install Python
 - Use py3.10 as cython seems not support py3.11.
-- And remember to install `pip3 install qsearch qfactor qiskit matplotlib cython` after.
+- And remember to install `pip3 install qsearch qfactor qiskit matplotlib cython rqcp` after.
 ```
 module purge
 PREFIX=/home/qusim/gcc8/Python-3.10.13
