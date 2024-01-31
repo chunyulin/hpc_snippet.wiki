@@ -35,7 +35,7 @@ make install PREFIX=/home/qusim/gcc8/OpenBLAS-0.3.26
 - Use py3.10 as cython seems not support py3.11.
 ```
 module purge
-PREFIX=/home/qusim/gcc8/Python-3.12.1
+PREFIX=/home/qusim/gcc8/Python-3.10.13
 ../configure --enable-shared --prefix=${PREFIX} LDFLAGS=-Wl,-rpath=${PREFIX}/lib \
              --enable-optimizations
 ```
@@ -54,12 +54,12 @@ PKG_ROOT=/home/qusim/gcc8
 module purge
 module load python openblas
 PKG_ROOT=/home/qusim/gcc8
-PYTHONROOT=/home/qusim/gcc8/Python-3.12.1
+PYTHONROOT=/home/qusim/gcc8/Python-3.10.13
 OPENBLASLIB=${PKG_ROOT}/OpenBLAS-0.3.26/lib/libopenblas.so
 export PATH=${PKG_ROOT}/curl-8.5/bin:${PATH}
 cmake .. -Wno-dev -DCMAKE_INSTALL_PREFIX=${PKG_ROOT}/xacc -DXACC_BUILD_EXAMPLES=TRUE -DXACC_BUILD_TESTS=TRUE \
          -DCPR_FORCE_USE_SYSTEM_CURL=OFF     -DCURL_INCLUDE_DIR=${PKG_ROOT}/curl-8.5/include -DCURL_LIBRARY=${PKG_ROOT}/curl-8.5/lib/libcurl.so \
-         -DPython_EXECUTABLE=`which python3` -DPython_LIBRARIES=${PYTHONROOT}/lib -DPython_INCLUDE_DIR=${PYTHONROOT}/include/python3.12 \
+         -DPython_EXECUTABLE=`which python3` -DPython_LIBRARIES=${PYTHONROOT}/lib -DPython_INCLUDE_DIR=${PYTHONROOT}/include/python3.10 \
          -DBLAS_LIBRARIES=${OPENBLASLIB}     -DLAPACK_LIBRARIES=${OPENBLASLIB}
 ```
 ## [ExaTN](https://github.com/ORNL-QCI/exatn) (devel commit)
@@ -74,7 +74,7 @@ cmake .. -Wno-dev -DCMAKE_INSTALL_PREFIX=${EXATN_ROOT} \
   -DCMAKE_BUILD_TYPE=Release -DEXATN_BUILD_TESTS=TRUE \
   -DBLAS_LIB=OPENBLAS -DBLAS_PATH=${PKG_ROOT}/OpenBLAS-0.3.26/lib \
   -DMPI_LIB=OPENMPI   -DMPI_ROOT_DIR=${MPI_HOME} \
-  -DPython_EXECUTABLE=`which python3` -DPython_LIBRARIES=${PYTHONROOT}/lib -DPython_INCLUDE_DIR=${PYTHONROOT}/include/python3.12 \
+  -DPython_EXECUTABLE=`which python3` -DPython_LIBRARIES=${PYTHONROOT}/lib -DPython_INCLUDE_DIR=${PYTHONROOT}/include/python3.10 \
   -DENABLE_CUDA=False
   #-DPython_FIND_VIRTUALENV=ONLY
 ```
