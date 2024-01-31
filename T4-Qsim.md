@@ -33,7 +33,7 @@ make install PREFIX=/home/qusim/gcc8/OpenBLAS-0.3.26
 ```
 ## Install Python
 - Use py3.10 as cython seems not support py3.11.
-- And remember to install `pip3 install qsearch qfactor qiskit cirq matplotlib cython rqcp Scikit-Quant qat` after.
+- And remember to install `pip3 install qsearch qfactor qiskit cirq matplotlib cython rqcp Scikit-Quant qat memory_profiler` after.
 ```
 module purge
 PREFIX=/home/qusim/gcc8/Python-3.10.13
@@ -66,8 +66,7 @@ cmake .. -Wno-dev -DCMAKE_INSTALL_PREFIX=${PKG_ROOT}/xacc -DXACC_BUILD_EXAMPLES=
 ## [ExaTN](https://github.com/ORNL-QCI/exatn) (devel commit)
 ```
 module purge
-module load python sys/openmpi
-
+module load python openblas sys/openmpi
 PKG_ROOT=/home/qusim/gcc8
 EXATN_ROOT=${PKG_ROOT}/exatn
 PYTHONROOT=${PKG_ROOT}/Python-3.10.13
@@ -82,6 +81,7 @@ cmake .. -Wno-dev -DCMAKE_INSTALL_PREFIX=${EXATN_ROOT} \
 ## [TNQVM](https://github.com/ORNL-QCI/tnqvm)
 ```
 module purge
+module load python openblas sys/openmpi
 XACC_ROOT=/home/qusim/gcc8/xacc
 EXATN_ROOT=/home/qusim/gcc8/exatn
 cmake .. -DXACC_DIR=${XACC_ROOT} -DEXATN_DIR=${EXATN_ROOT} -DTNQVM_MPI_ENABLED=TRUE
