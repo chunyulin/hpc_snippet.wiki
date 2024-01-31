@@ -64,14 +64,17 @@ cmake .. -Wno-dev -DCMAKE_INSTALL_PREFIX=${PKG_ROOT}/xacc -DXACC_BUILD_EXAMPLES=
 ## [ExaTN](https://github.com/ORNL-QCI/exatn) (devel commit)
 ```
 module purge
-#openmpi
+module load python sys/openmpi
+
 PKG_ROOT=/home/qusim/gcc8
 EXATN_ROOT=${PKG_ROOT}/exatn
+PYTHONROOT=${PKG_ROOT}/Python-3.12.1
 cmake .. -Wno-dev -DCMAKE_INSTALL_PREFIX=${EXATN_ROOT} \
   -DCMAKE_BUILD_TYPE=Release -DEXATN_BUILD_TESTS=TRUE \
   -DBLAS_LIB=OPENBLAS -DBLAS_PATH=${PKG_ROOT}/OpenBLAS-0.3.26/lib \
-  -DMPI_LIB=OPENMPI   -DMPI_ROOT_DIR=${PKG_ROOT}/openmpi-4.1.6 \
-  -DENABLE_CUDA=False 
+  -DMPI_LIB=OPENMPI   -DMPI_ROOT_DIR=${MPI_HOME} \
+  -DPython_EXECUTABLE=`which python3` -DPython_LIBRARIES=${PYTHONROOT}/lib -DPython_INCLUDE_DIR=${PYTHONROOT}/include/python3.12 \
+  -DENABLE_CUDA=False
   #-DPython_FIND_VIRTUALENV=ONLY
 ```
 ## [TNQVM](https://github.com/ORNL-QCI/tnqvm)
