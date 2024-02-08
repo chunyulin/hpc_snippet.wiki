@@ -1,6 +1,6 @@
 # NUMA:
 - The affinity of core and NUMA region: `numactl -H`
-- On T4 with 8 NUMA, use `export OMP_PLACES="{0},{1},{2},{3}"`
+- On T4 with 8 NUMA, the in-socket is low, so we can treat it like 2. The compiler can usually do better than us. For memory-bound programs, using 112-core has only marginal speedup over 56 with `export OMP_PLACES="{0:56}:2:56 or sockets"`. 
 - Launching with the local memory allocation policy for numactl: numactl -l <exec>. (SLURM --mem-bind?)
 
 # Intel tools:
