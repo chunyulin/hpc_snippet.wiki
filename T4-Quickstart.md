@@ -1,5 +1,13 @@
-# Prepare basic and MPI env with default GCC 8.5
-- For a quick start, use follow to access thru module
+# For HPC
+```
+module use /home/qusim/modulefiles   # can be put in your ~/.bashrc
+module av
+```
+- I found both the system intel compiler/MPI and gcc/MPICH work well (for my 512-node parallel jobs)
+- Just use `ml sys/intelmpi` or `ml gcc8/mpich`
+
+# Note for preparing basic and MPI env with default GCC 8.5
+- For a quick start, use the follow to access thru module
 ```
 module use /home/qusim/modulefiles   # can be put in your ~/.bashrc
 module av
