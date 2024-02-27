@@ -5,6 +5,7 @@ module av
 ```
 - I found both the system intel compiler/MPI and gcc/MPICH work well (for my 512-node parallel jobs)
 - Just use `ml sys/intelmpi` or `ml gcc8/mpich`
+- Slurm script is the standard one.
 
 # Note for preparing basic and MPI env with default GCC 8.5
 - For a quick start, use the follow to access thru module
