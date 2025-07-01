@@ -1,5 +1,6 @@
 # First thing
-The default password is `XXX`. Use `passwd` to change your password right after the first login.
+- The default password is `XXX`. Use `passwd` to change your password right after the first logging into the console.
+- Jupyterhub at `https://.../jupyter/`. 
 
 # Overview
 The quantum cluster includes one CPU-based login node (`quantum`) and 11 work node (`dgx[101-111]`), each has 8xV100 GPU. There are two main usage scenarios that were mostly used:
