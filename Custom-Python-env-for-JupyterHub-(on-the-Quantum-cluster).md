@@ -1,5 +1,8 @@
+# First thing
+The default password is `XXX`. Use `passwd` to change your password right after the first login.
+
 # Overview
-Our quantum cluster includes one CPU-based login node (`quantum`) and 11 work node (`dgx[101-111]`), each has 8xV100 GPU. There are two main usage scenarios that were mostly used:
+The quantum cluster includes one CPU-based login node (`quantum`) and 11 work node (`dgx[101-111]`), each has 8xV100 GPU. There are two main usage scenarios that were mostly used:
 1. JupyterHub notebooks for single-node development.
 2. SLURM job submissions from the console for multi-GPU or multi-node workloads.
 Typically, one use Jupyter for proof-of-concept (PoC) development and then scale it up to multiple GPU/nodes via SLURM as needed.
