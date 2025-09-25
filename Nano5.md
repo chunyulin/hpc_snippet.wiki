@@ -6,14 +6,14 @@ ml python
 source /work/p00lcy01/ENV/jtvae/bin/activate
 ``` 
 
-A boilerplate of slurm script on Nano5:
+A boilerplate of slurm submission script:
 ```
 #!/bin/bash
-#SBATCH -A GOV113080                     ### <-- change to yours
+#SBATCH -A GOV113080             ### <~~ change to yours
 #SBATCH --job-name=jtvae-prop
 #SBATCH --partition=dev
-#SBATCH --gres=gpu:1
-#SBATCH --ntasks=1 --cpus-per-task=12    ### Each GPU has max 12 core
+#SBATCH --ntasks=1 --gres=gpu:1  ### <~~ Max 8 GPU; check by "scontrol show nodes"
+#SBATCH --cpus-per-task=12       ### Each GPU has max 12 core
 #SBATCH --time=2:00:00
 
 ml python
@@ -22,7 +22,7 @@ source /work/p00lcy01/ENV/jtvae/bin/activate
 srun hostname
 srun nvidia-smi
 
-JTVAE_CPU_PATH="/work/p00lcy01/JTVAE/JTVAE/CPU-P3"   ### <--- Change to your JTVAE root
+JTVAE_CPU_PATH="/work/p00lcy01/JTVAE/JTVAE/CPU-P3"   ### <~~ Change to your JTVAE root
 export PYTHONPATH=$JTVAE_CPU_PATH
 
 WRK=`pwd`
