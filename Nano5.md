@@ -1,6 +1,6 @@
 # Quick start for JTVAE
 I've prepared a python virtual environment (pip-based) for a quick start for JTVAE in case you did't have one:
-(You should be able to access my /work folder if under the same accounting group) 
+<br>(Anyone should be able to access my /work folder if under the same accounting group) 
 ```
 module use /work/p00lcy01/pubmodules
 ml python
