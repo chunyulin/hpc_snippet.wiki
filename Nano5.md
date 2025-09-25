@@ -2,7 +2,7 @@
 I've prepared a python virtual environment (pip-based) for a quick start for JTVAE in case you did't have one:
 <br>(Anyone should be able to access my /work folder if under the same accounting group) 
 ```
-module use /work/p00lcy01/pubmodules
+module use /work/p00lcy01/pubmodules     ## you can put this line into your ~/.bashrc
 ml python
 source /work/p00lcy01/ENV/jtvae/bin/activate
 ``` 
