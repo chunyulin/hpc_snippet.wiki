@@ -6,7 +6,7 @@
 $ ssh dgx111
 $ nvidia-smi   # check GPUs status
 $ lscpu        # check CPU status
-$ w            # See   
+$ w            # Check the CPU loading currently   
 ```
 - To transfer files between your Windows to Linux server, you should choose `SFTP protocol` for `SSH-browser type` in the session config.
 - Note: On quantum cluster, `/home` are shared among nodes but `/raid` are faster local disk. Data in `/raid` on different nodes `dgx1XX` is different.  
