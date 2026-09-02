@@ -8,7 +8,7 @@ The Quantum cluster uses a BeeGFS parallel file system mounted at `/beegfs`, whi
 
 # Prerequisite
 - Install a ssh client such as `MobaXterm`, if you were using Windows system
-- Login to `quantum.nchc.org.tw` with your ID/PW.
+- Login to this machine with your ID/PW.
 - Once login to `quantum`, you can ssh login to the computing nodes `dgx101-dgx111` by, for example, 
 ```
 $ ssh dgx111
