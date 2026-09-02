@@ -53,14 +53,14 @@ $ python -m ipykernel install --user --name <register_name> --display-name "Env 
 - You can check the registered kernels by `jupyter-kernelspec list`, which is located in `${HOME}/.local/share/jupyter/kernels/`. You can remove it manually or by `jupyter-kernelspec remove <register_name>`.
 
 
-# Software stack
+# Job scheduler & Others
 For long-running or large-scale workloads, submit batch jobs from the head (login) node to the scheduler instead of executing them manually on compute nodes. Learn how to use:
-
-## Module environment
-- Use `ml av`, `ml <module_name>`, or `ml purge` to list, load, and purge module(s).
 
 ## SLURM
 - Use `sinfo`, `squeue`, `sbatch`, `scancel` to check the cluster status and check, submit, and cancel the jobs.
+
+## Module environment
+- Use `ml av`, `ml <module_name>`, or `ml purge` to list, load, and purge module(s).
 
 ## MPI
 -  There are a working version of OpenMPI built by system gcc. Use it by `ml openmpi/5.0.4`, which can be used for building your MPI-enabled python venv by `pip install mpi4py`.  
