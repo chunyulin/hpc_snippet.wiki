@@ -54,7 +54,7 @@ $ python -m ipykernel install --user --name <register_name> --display-name "Env 
 
 
 # Software stack
-For long-term massive job, you should submit job from the head node instead of manually run on each worknode. Learn how to use: 
+For long-running or large-scale workloads, submit batch jobs from the head (login) node to the scheduler instead of executing them manually on compute nodes. Learn how to use:
 
 ## Module environment
 - Use `ml av`, `ml <module_name>`, or `ml purge` to list, load, and purge module(s).
