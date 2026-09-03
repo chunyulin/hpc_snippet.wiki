@@ -23,7 +23,7 @@ $ w             # Check the CPU loading currently
 - Firstly you need to setup the python venv for your project. On `quantum`, install your venv on the faster folder `/raid` as. Let's install the venv `mypy` into `/raid/YOUR_ID`:
 ```
 $ mkdir -p /raid/YOUR_ID                            # prepar your working folder
-$ uv venv /raid/YOUR_ID/mypy                        # init the venv
+$ uv venv /raid/YOUR_ID/mypy                        # init the venv. Install uv by your self. Or replace `uv` by `pip -m venv`
 $ source  /raid/YOUR_ID/mypy/bin/activate           # activate the venv 
 $ uv pip install qiskit qiskit-aer                  # install py libraries
 $ uv pip install matplotlib
