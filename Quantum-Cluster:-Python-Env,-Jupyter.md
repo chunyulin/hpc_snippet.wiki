@@ -25,10 +25,13 @@ $ w             # Check the CPU loading currently
 $ mkdir -p /raid/YOUR_ID                            # prepar your working folder
 $ uv venv /raid/YOUR_ID/mypy                        # init the venv. Install uv by your self. Or replace `uv` by `python -m venv`
 $ source  /raid/YOUR_ID/mypy/bin/activate           # activate the venv 
-$ uv pip install qiskit qiskit-aer                  # install py libraries
-$ uv pip install matplotlib
+$ uv pip install ipykernel                          # need ipykernel to be registered as a Jupyter kernel
+$ uv pip install matplotlib qiskit qiskit-aer       # install your preferred packages 
 ```
-- Note: The venv installed in `/raid` is local and you won't see it on another nodes. Instead, you can also install your venv in `/home`, which is slower but you will use it no matter which nodes you are. 
+- Note: The venv installed in `/raid` is local and you won't see it on another nodes. Installing venv in `/home` will be convenient but way way slower. As a balanced workaround, I perfer using `rsync` to synchronized local data to the target nodes. For example, if my jupyter working node changed to `dgx111`, I will copy the venv from the original node by 
+   ```
+   rsync -avz dgx107:/raid/YOUR_ID/mypy dgx111:/raid/YOUR_ID/
+   ```
 
 # Use the venv
 - Now, run your python code. For example,
